@@ -1,12 +1,6 @@
 
 
-type AddOn = {
-  id: number;
-  title: string;
-  description: string;
-  monthly: number;
-  yearly: number;
-};
+import type { AddOn } from "../App";
 
 type Step3Props = {
   setStep: React.Dispatch<React.SetStateAction<number>>;
@@ -65,41 +59,37 @@ function Step3({addOnData, setAddOnData, plan, setStep}:Step3Props){
                                 return (
                                     <div className=" sm:w-full" key={addOn.id}>
                                 
-                                        <div  onClick={() => {
-                                                                    // handleClick(addOn.id);
-                                                                    setAddOnData(prev =>
-                                                                    prev.some(item => item.id === addOn.id)
-                                                                        ? prev.filter(item => item.id !== addOn.id)
-                                                                        : [...prev, addOn]
-                                                                    );
-                                                                        }}
-
-                                                        className={` ${addOnData.some(prev=>prev.id === addOn.id)
-                                                                        ? "bg-[hsl(218,100%,97%)]"
-                                                                        : ""
+                                        <label className={` ${addOnData.some(prev=>prev.id === addOn.id)
+                                                                        ? "bg-[hsl(218,100%,97%)] border-[hsl(243,100%,62%)]"
+                                                                        : "border-[hsl(229,24%,87%)]"
                                                                         } flex items-center hover:bg-[hsl(218,100%,97%)] 
                                                             hover:cursor-pointer
                                                             border-3 hover:border-[hsl(228,100%,84%)] 
-                                                            hover:border-3 border-[hsl(229,24%,87%)] 
+                                                            hover:border-3
                                                             w-full rounded-md`}>
                                             
-                                            <input checked={addOnData.some(prev=>prev.id === addOn.id)}    onChange={() => {}}
-                                                className=" w-5 h-5 ml-3 lg:ml-5 hover:cursor-pointer" type="checkbox">
+                                            <input checked={addOnData.some(prev=>prev.id === addOn.id)}    onChange={() =>
+                                                    setAddOnData(prev =>
+                                                        prev.some(item => item.id === addOn.id)
+                                                            ? prev.filter(item => item.id !== addOn.id)
+                                                            : [...prev, addOn]
+                                                    )}
+                                                className="shrink-0 w-5 h-5 ml-3 lg:ml-5 hover:cursor-pointer" type="checkbox">
                                             
                                             </input>
-                                            <div className="flex flex-col md:flex-row w-full justify-between ml-4 items-start md:items-center p-3">
-                                                <div>
-                                                        <h3 className="font-bold   lg:text-lg">{addOn.title}</h3>
-                                                        <p>{addOn.description}</p>
-                                                </div>    
+                                            <span className="flex flex-col md:flex-row w-full justify-between ml-4 items-start md:items-center p-3">
+                                                <span>
+                                                        <span className="block font-bold   lg:text-lg">{addOn.title}</span>
+                                                        <span className="block">{addOn.description}</span>
+                                                </span>    
                                             
-                                                <p className=" pr-2 font-bold text-[hsl(243,100%,62%)]">
+                                                <span className="block  pr-2 font-bold text-[hsl(243,100%,62%)]">
                                                         ${plan === 'Yearly' ? `${addOn.yearly}/yr` : `${addOn.monthly}/mo`}                                       
-                                                </p>
+                                                </span>
 
-                                            </div>
+                                            </span>
                                           
-                                        </div>
+                                        </label>
                                         
                                 
                                     </div>

@@ -32,7 +32,6 @@ function Step2({ plan , setPlan, planData, setPlanData, setStep } : Step2Props){
         {id:3, name:"Pro",monthly :15, yearly : 150 ,icon : proIcon},
          
     ]
-        console.log({planData})
     // const [planCard,setPlanCard] = useState<number>();
  return (
     
@@ -57,30 +56,29 @@ function Step2({ plan , setPlan, planData, setPlanData, setStep } : Step2Props){
             </div>   
 
 {/************************************************ Plan Cards *************************************************/}
-           <div className="lg:flex mt-5 mb:5 lg:mb-10 lg:gap-2 justify-around ">
+           <div className="lg:flex mt-5 mb-5 lg:mb-10 lg:gap-2 justify-around ">
                 {
                     plans.map((myPlan)=>{
                         return (
-                            <div key={myPlan.id} onClick={() => {
-                                                                    // setPlanCard(myPlan.id);
-                                                                    setPlanData(myPlan);
-                                                                    }}>
+                            <div key={myPlan.id}>
 
                         
-                                <div   className={`lg:grid items-center  flex lg:pb-3 mb-3 hover:bg-[hsl(218,100%,97%)] hover:cursor-pointer
+                                <button type="button" onClick={() => setPlanData(myPlan)}
+                                        aria-pressed={planData?.id === myPlan.id}
+                                        className={`w-full text-left lg:grid items-center flex lg:pb-3 mb-3 hover:bg-[hsl(218,100%,97%)] hover:cursor-pointer
                                                 border-3 hover:border-[hsl(228,100%,84%)] hover:border-3
-                                                 border-[hsl(229,24%,87%)]  min-w-40 rounded-2xl
-                                                 ${planData?.id == myPlan.id ? "bg-[hsl(218,100%,97%)]" : "none"}`}>
+                                                 min-w-40 rounded-2xl
+                                                 ${planData?.id === myPlan.id ? "bg-[hsl(218,100%,97%)] border-[hsl(243,100%,62%)]" : "border-[hsl(229,24%,87%)]"}`}>
                                     
-                                    <img className="m-4" src={myPlan.icon} alt={myPlan.name} />
-                                    <div className="ml-4 lg:pt-7 grid">
-                                        <h3 className="font-bold text-lg">{myPlan.name}</h3>
-                                        <p className=" text-[hsl(231,11%,63%)]">
+                                    <img className="m-4" src={myPlan.icon} alt="" />
+                                    <span className="ml-4 lg:pt-7 grid">
+                                        <span className="font-bold text-lg">{myPlan.name}</span>
+                                        <span className=" text-[hsl(231,11%,63%)]">
                                             ${plan==="Yearly" ? `${myPlan.yearly}/yr` : `${myPlan.monthly}/mo`} 
-                                        </p>
-                                        <p className={`${plan==="Yearly" ? "block" : "hidden"}   font-medium`}>2 months free</p>
-                                    </div>
-                                </div>
+                                        </span>
+                                        <span className={`${plan==="Yearly" ? "block" : "hidden"}   font-medium`}>2 months free</span>
+                                    </span>
+                                </button>
                                      
                             </div>
                             
@@ -94,9 +92,9 @@ function Step2({ plan , setPlan, planData, setPlanData, setStep } : Step2Props){
             <div className="relative w-full pb-5">
                  <div className="flex items-center  justify-center w-full  text-white font-bold 
                  bg-[hsl(218,100%,97%)] pt-3 pb-3 pl-5 pr-5 
-                 rounded-xl right-0 hover:cursor-pointer bottom-0 gap-10">
+                 rounded-xl right-0 hover:cursor-pointer bottom-0 gap-6 lg:gap-10">
                    <span className="text-black">Monthly</span>
-                        <button type="button" onClick={()=>setPlan(plan === "Yearly" ? "Monthly" : "Yearly")} className="relative grid items-center w-12 h-8 bg-black rounded-2xl hover:cursor-pointer">
+                        <button type="button" role="switch" aria-checked={plan === "Yearly"} aria-label="Yearly billing" onClick={()=>setPlan(plan === "Yearly" ? "Monthly" : "Yearly")} className="relative shrink-0 grid items-center w-12 h-8 bg-black rounded-2xl hover:cursor-pointer">
                             <div className={`${plan === "Yearly" ? "right-0"  : " left-0" } transition-all absolute m-2 w-4 h-4 bg-white rounded-full`}>
 
                             </div>

@@ -1,18 +1,14 @@
 
 import type { AddOn } from "../App";
 import type { Plan } from "../App";
+import { isFormValid, type FormData } from "../validation";
 
-    type Formdata = {
-            name: string;
-            email: string;
-            phone: string;
-        };
    type Step4Props = {
                         setStep: React.Dispatch<React.SetStateAction<number>>;
                         planData : Plan;
                         addOnData: AddOn[];
                         plan : string;
-                        formData : Formdata;
+                        formData : FormData;
                         setSubmitted :React.Dispatch<React.SetStateAction<boolean>>;
  
                 };
@@ -27,12 +23,7 @@ function Step4({setSubmitted, plan, planData, formData, addOnData, setStep} :Ste
 
     // const[submitted, setSubmitted] = useState(false);
        function handleNext() {
-   
-
-          if (
-            !formData.name.trim() ||
-            !formData.email.trim() ||
-            !formData.phone.trim() ) {
+          if (!isFormValid(formData)) {
                 setStep(1);
                 setSubmitted(true);
              
@@ -62,7 +53,7 @@ function Step4({setSubmitted, plan, planData, formData, addOnData, setStep} :Ste
                     <div>
                         <h1 className="text-xl font-bold "> {planData.name} </h1>
                         <button
-                            type="button" onClick={()=>setStep(1)} className="text-[hsl(231,11%,63%)]   underline hover:cursor-pointer hover:text-blue-700">
+                            type="button" onClick={()=>setStep(2)} className="text-[hsl(231,11%,63%)]   underline hover:cursor-pointer hover:text-blue-700">
                         Change
                         </button>
                     </div>
@@ -76,7 +67,7 @@ function Step4({setSubmitted, plan, planData, formData, addOnData, setStep} :Ste
                    {
                         addOnData.map((item : AddOn) => (
                             <div key={item.id} className="flex justify-between pt-3">
-                            <span>{[item.title]}</span>
+                            <span>{item.title}</span>
 
                             <span className="font-bold text-[hsl(231,11%,63%)]">
                                 {plan === "Yearly"
@@ -96,7 +87,7 @@ function Step4({setSubmitted, plan, planData, formData, addOnData, setStep} :Ste
                                     <p>Total (per {plan === "Yearly" ? "year" : "month"})</p>
                                  
                                  <span className="text-xl text-[hsl(243,100%,62%)] font-bold">
-                                       {plan === "Yearly" ?  `$${total}/yr` : `+$${total}/mo`}    
+                                       {plan === "Yearly" ?  `$${total}/yr` : `$${total}/mo`}    
                                 </span>   
                 </div>
             

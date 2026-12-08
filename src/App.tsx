@@ -24,18 +24,18 @@ import Step5  from "./components/Step5";
 
 function App() {
   
-const [step,setStep] = useState<number>(1);
+    const [step,setStep] = useState<number>(1);
 
-const [submitted, setSubmitted] = useState(false); /*for step 1 error message Step1*/
-const [plan, setPlan] = useState("!Yearly");  /* for Step two Montly and Yearly Step2*/
+    const [submitted, setSubmitted] = useState(false); /*for step 1 error message Step1*/
+    const [plan, setPlan] = useState("Monthly");  /* for Step two Montly and Yearly Step2*/
 
-const [planData, setPlanData] = useState<Plan>({           /*To Set Default value step 2*/
-      id: 1,
-      name: "Arcade",
-      monthly: 9,
-      yearly: 90,
-      icon: arcadeIcon,
-});
+    const [planData, setPlanData] = useState<Plan>({           /*To Set Default value step 2*/
+          id: 1,
+          name: "Arcade",
+          monthly: 9,
+          yearly: 90,
+          icon: arcadeIcon,
+    });
 
 const [addOnData, setAddOnData] = useState<AddOn[]>([]); /* TO store Data for Step 3*/
 
@@ -55,9 +55,9 @@ const [addOnData, setAddOnData] = useState<AddOn[]>([]); /* TO store Data for St
     
   return (
    
-       <div className= "w-screen h-lvh bg-slate-200 md:flex items-center justify-center">
-          <form  className="
-                        //bg-black h-lvh
+       <div className= "w-full min-h-lvh bg-slate-200 lg:flex items-center justify-center">
+          <form  onSubmit={(e)=>e.preventDefault()} className="
+                        pb-28 lg:pb-0
                       lg:bg-white
                         lg:h-180 
                         w-full
@@ -68,15 +68,13 @@ const [addOnData, setAddOnData] = useState<AddOn[]>([]); /* TO store Data for St
                         lg:shadow-lg">
 {/***********************************************Side Bar*********************************/}
                   <div className=" 
-                            border-2 border-amber-200
                             lg:w-[35%] 
                             lg:bg-[url('./assets/images/bg-sidebar-desktop.svg')]
                             lg:rounded-2xl lg:m-5
                             bg-[url('./assets/images/bg-sidebar-mobile.svg')]
                             bg-cover w-full
                             
-                            bg-amber-500
-                            h-100
+                            h-100 shrink-0 lg:shrink
                             lg:min-h-170
                         
                             bg-no-repeat
@@ -88,7 +86,9 @@ const [addOnData, setAddOnData] = useState<AddOn[]>([]); /* TO store Data for St
                                       sideBarSteps.map((sideStep)=>{
                                             return (
                                                     <div className="flex  lg:w-full mt-25 justify-center  lg:mt-7 lg:gap-5" key={sideStep.id}>
-                                                        <div onClick={()=>setStep(sideStep.id)} 
+                                                        <button type="button" onClick={()=>setStep(sideStep.id)}
+                                                        aria-label={`Step ${sideStep.id}: ${sideStep.title}`}
+                                                        aria-current={step === sideStep.id ? "step" : undefined}
                                                         className={`flex  items-center justify-center text-sm
                                                                         lg:text-2xl w-10 h-10 
                                                                         rounded-full border-2
@@ -105,7 +105,7 @@ const [addOnData, setAddOnData] = useState<AddOn[]>([]); /* TO store Data for St
                                                                   
                                                                         `}>
                                                             {sideStep.id}
-                                                        </div>
+                                                        </button>
                                                         <div   onClick={()=>setStep(sideStep.id)} 
                                                               className={`hover:lg:border-2 hover:lg:cursor-pointer 
                                                                           lg:border-2 border-transparent  hover:lg:border-white  lg:w-40 rounded-xl pl-3
@@ -130,8 +130,8 @@ const [addOnData, setAddOnData] = useState<AddOn[]>([]); /* TO store Data for St
                   </div>
 {/***********************************************Content************************************/}
 
-                <div className="flex ml-5 mr-5 lg:ml-0 lg:mr-0 -mt-35 lg:mt-0 //bg-amber-100 w-full lg:w-[70%] min-h-100 lg:min-h-150 items-center justify-center">
-                  <div className="flex lg:pt-0 pt-5 w-[80%] rounded-2xl lg:w-[85%]  -mt-20 lg:mt-0  bg-white min-h-100 lg:min-h-150 border-0  justify-center">
+                <div className="flex -mt-50 lg:mt-0 w-full lg:w-[70%] min-h-100 lg:min-h-150 items-start lg:items-center justify-center">
+                  <div className="flex lg:pt-0 pt-5 w-[80%] rounded-2xl lg:w-[85%] bg-white min-h-100 lg:min-h-150 border-0  justify-center">
                     {step === 1 && <Step1 submitted={submitted} setSubmitted={setSubmitted} formData ={formData} setFormData={setFormData} setStep={setStep} />}
                     {step === 2 && <Step2 plan={plan} setPlan={setPlan} planData ={planData} setPlanData={setPlanData}
                                         setStep={setStep}/>}
